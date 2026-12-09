@@ -1,0 +1,21 @@
+export const COLORS = {
+  bg: "#EFEFF2",
+  card: "#FFFFFF",
+  cardBorder: "#E5E6EB",
+  cardShadow: "#DFE1E8",
+  ink: "#232428",
+  lcdInk: "#1D1F23",
+  muted: "#767C88",
+  quotaMuted: "#787E8A",
+  slate: "#5A5E66",
+  tubeTrack: "#F2F3F6",
+
+  green: "#9BE076",
+  yellow: "#FCE96A",
+  blue: "#7CC4FA",
+  blueDeep: "#4B9CE8",
+  coral: "#F06A64",
+  cream: "#FFFDF0",
+  coldDark: "#141519",
+  white: "#FFFFFF",
+} as const;

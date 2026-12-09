@@ -1,0 +1,11 @@
+{
+  "fallback": ["assets/fonts/NotoSansCJKsc-Bold-Mosaico.otf"],
+  "slotCharacters": {
+    "24": "0123456789:",
+    "25": "0123456789.KMOSAICO",
+    "26": "0123456789月日",
+    "27": "摄像头设置",
+    "28": "0123456789%AIToken",
+    "29": "0123456789/%AMPKVibeCoding周一二三四五六日"
+  }
+}

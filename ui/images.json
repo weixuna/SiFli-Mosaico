@@ -1,0 +1,31 @@
+{
+  "assets/ezip/card_hero.png": { "psm": 0, "linear": true },
+  "assets/ezip/card_token_bg.png": { "psm": 0, "linear": true },
+  "assets/ezip/btn_white.png": { "psm": 0, "linear": true },
+  "assets/ezip/btn_vibe.png": { "psm": 0, "linear": true },
+  "assets/ezip/sketch_dots.png": { "psm": 0, "linear": false },
+
+  "assets/ezip/hand_hour.png": { "psm": 3, "linear": true },
+  "assets/ezip/hand_min.png": { "psm": 3, "linear": true },
+  "assets/ezip/hand_sec.png": { "psm": 3, "linear": true },
+  "assets/ezip/cam.png": { "psm": 3, "linear": true },
+  "assets/ezip/vibe.png": { "psm": 3, "linear": true },
+  "assets/ezip/settings.png": { "psm": 3, "linear": true },
+  "assets/ezip/glint_yellow.png": { "psm": 3, "linear": true },
+  "assets/ezip/glint_green.png": { "psm": 3, "linear": true },
+  "assets/ezip/boot_logo.png": { "psm": 3, "linear": true },
+
+  "assets/ezip/tube_frame.png": { "psm": 5, "linear": true },
+  "assets/ezip/batt_shell.png": { "psm": 5, "linear": true },
+  "assets/ezip/boot_loader.png": { "psm": 5, "linear": true },
+  "assets/ezip/boot_trace_hero.png": { "psm": 5, "linear": true },
+  "assets/ezip/boot_trace_tok.png": { "psm": 5, "linear": true },
+  "assets/ezip/boot_trace_btns.png": { "psm": 5, "linear": true },
+  "assets/ezip/dot_coral.png": { "psm": 5, "linear": true },
+  "assets/ezip/dot_yellow.png": { "psm": 5, "linear": true },
+  "assets/ezip/dot_blue.png": { "psm": 5, "linear": true },
+  "assets/ezip/wifi.png": { "psm": 5, "linear": true },
+  "assets/ezip/bt.png": { "psm": 5, "linear": true },
+  "assets/ezip/bolt.png": { "psm": 5, "linear": true },
+  "assets/ezip/clock_cap.png": { "psm": 5, "linear": true }
+}

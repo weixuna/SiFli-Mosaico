@@ -1,0 +1,33 @@
+{
+  "format": "pocket-host/2",
+  "id": "mosaico",
+  "platform": "rtthread",
+  "form": "takeover",
+  "cadences": [60, 30, 20, 15],
+  "display": {
+    "logicalViewports": [[480, 480]],
+    "presentations": ["native"],
+    "rasterDensity": 1,
+    "animation": "composited"
+  },
+  "panel": {
+    "primary": [480, 480]
+  },
+  "capabilities": [
+    "input.touch",
+    "input.buttons",
+    "text.glyphs.baked"
+  ],
+  "input": {
+    "touchContacts": 1,
+    "coordinateBits": 10
+  },
+  "limits": {
+    "heapBytes": 3997696,
+    "packageBytes": 8388608
+  },
+  "bytecode": {
+    "engine": "sifli-quickjs-2025-09-13",
+    "source": "drop"
+  }
+}

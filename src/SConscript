@@ -1,0 +1,32 @@
+import os
+
+from building import *
+
+cwd = GetCurrentDir()
+objs = []
+
+# Board support: I2C2, TCA9555 rails, LCD power/reset, sensor ports.
+objs += SConscript(os.path.join(cwd, 'board', 'SConscript'),
+                   variant_dir='board', duplicate=0)
+
+# Generic device drivers: LSM6DS3TR-C, BMM150, TCA9555, AW32001.
+objs += SConscript(os.path.join(cwd, 'components', 'drivers', 'SConscript'),
+                   variant_dir='components/drivers', duplicate=0)
+
+# Sensor services: IMU sampling/gestures, dual BMM150 sampling/classifier.
+objs += SConscript(os.path.join(cwd, 'components', 'services', 'SConscript'),
+                   variant_dir='components/services', duplicate=0)
+
+# PocketJS composition.
+group = DefineGroup('PocketApp', ['main.c'], depend=['POCKETJS'],
+                    CPPPATH=[cwd, str(Dir('#'))], LOCAL_CCFLAGS=' -O2',
+                    variant_dir='app')
+objs += group
+
+# A profile re-export must rebuild main.o so the image cannot keep an old
+# profile hash beside a new bundle.
+profile = os.environ.get('POCKET_PROFILE_EXPORT_DIR', '')
+if profile:
+    Depends(group, os.path.join(os.path.abspath(profile), 'pocket_profile.h'))
+
+Return('objs')

@@ -1,0 +1,50 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+objs = []
+
+Import('SIFLI_SDK')
+objs.extend(SConscript(os.path.join(SIFLI_SDK, 'SConscript'),
+                       variant_dir="sifli_sdk", duplicate=0))
+
+# QuickJS 2025-09-13 from this program tree. The SDK's 2021 engine cannot
+# parse the logical-assignment syntax the PocketJS compiler emits, so
+# CONFIG_PKG_USING_QUICKJS stays off and this group supplies the engine.
+quickjs_dir = os.path.abspath(os.path.join(cwd, '..', 'quickjs'))
+GetCurrentEnv().AppendUnique(CPPPATH=[quickjs_dir])
+quickjs_src = [os.path.join(quickjs_dir, name) for name in (
+    'quickjs.c', 'dtoa.c', 'libregexp.c', 'libunicode.c', 'cutils.c')]
+objs.extend(DefineGroup('PocketJS QuickJS', quickjs_src,
+                        depend=['POCKETJS_GUEST_QUICKJS'],
+                        CPPPATH=[quickjs_dir],
+                        LOCAL_CCFLAGS=(' -O2 -D_GNU_SOURCE'
+                                       ' -DPOCKETJS_NO_ATOMICS'
+                                       ' -DCONFIG_VERSION=\\"2025-09-13\\"'
+                                       ' -fno-strict-aliasing -Wno-error'
+                                       ' -Wno-incompatible-pointer-types'
+                                       ' -Wno-int-conversion'
+                                       ' -Wno-unknown-pragmas')))
+
+# PocketJS platform: hooks, EPIC executor, renderer, display, input, guest.
+objs.extend(SConscript(os.path.join(os.environ['POCKETJS_ROOT'], 'platforms', 'sifli',
+                                    'SConscript'),
+                       variant_dir='pocketjs', duplicate=0))
+
+# Embed the compiled bundle and the native texture table. pocketjs-app and
+# pocketjs-epic are the symbols main.c declares.
+Import('PocketjsEmbed')
+pocket_build = os.path.abspath(os.environ.get(
+    'POCKET_BUILD', os.path.join(cwd, '..', 'build')))
+objs.extend(PocketjsEmbed('app', os.path.join(pocket_build, 'app.pkb')))
+objs.extend(PocketjsEmbed('epic', os.path.join(pocket_build, 'app.epic')))
+
+# Application composition and peripheral services.
+objs.extend(SConscript(os.path.join(cwd, '..', 'src', 'SConscript'),
+                       variant_dir="src", duplicate=0))
+
+# Hardware self-tests (imu_test, mag_test).
+objs.extend(SConscript(os.path.join(cwd, '..', 'tests', 'SConscript'),
+                       variant_dir="tests", duplicate=0))
+
+Return('objs')

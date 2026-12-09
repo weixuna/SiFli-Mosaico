@@ -1,0 +1,29 @@
+# Build outputs
+build/
+dist/
+.pocket/
+project/build_*/
+project/.sconsign.dblite
+project/.config
+project/.config.old
+project/rtconfig.h
+project/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Generated objects in the vendored QuickJS tree
+quickjs/*.o
+quickjs/*.a
+
+# Local dependencies (this is a symlink to the PocketJS checkout)
+node_modules
+
+# Archived local-only demo (not part of the main firmware)
+ui/showreel/
+
+# Local-only flashing notes
+编译and烧录.md
+
+# OS / editor noise
+.DS_Store
+*.log
