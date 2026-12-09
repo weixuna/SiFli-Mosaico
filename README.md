@@ -6,6 +6,11 @@
 
 所以我用 **SF32LB57**，做了一个思澈版的 **SF-Mosaico**，并结合 **PocketJS**（SolidJS + TypeScript 前端开发、QuickJS）。
 
+## 实物
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/de6c4a90-c1c3-45ce-ad25-2200005ce65b" />
+
+## 爆炸图
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/b1bfe437-7cc4-4203-9a55-680aef4ef7d8" />
 
 
 ## 开发进度
